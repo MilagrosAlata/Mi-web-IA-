@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="description" content="AI FACIL Café: café de especialidad en el corazón de Miraflores, con granos peruanos de origen.">
+  <title>AI FACIL Café</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <style>
+    :root{--crema:#FAF6F0;--cafe:#8B6F5A;--salvia:#A8B5A0;--texto:#3B2F2A;--blanco:#fffdf9;--linea:#e6ddd3;--ancho:1100px;--cabecera:76px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--cabecera) + 14px)}
+    body{margin:0;background:var(--crema);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+    img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+    .contenedor{width:min(var(--ancho),calc(100% - 40px));margin-inline:auto}
+    .cabecera{height:var(--cabecera);position:fixed;z-index:10;inset:0 0 auto;background:rgba(250,246,240,.97);border-bottom:1px solid var(--linea);backdrop-filter:blur(12px)}
+    .cabecera-interior{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:Georgia,serif;font-size:20px;font-weight:700;white-space:nowrap}
+    .marca img{width:44px;height:44px;object-fit:contain}
+    .nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+    .nav a{text-decoration:none;font-size:14px;font-weight:550;padding:8px 0}
+    .nav a:hover,.nav a:focus-visible{color:var(--cafe);text-decoration:underline;text-underline-offset:5px}
+    .menu-boton{display:none;border:1px solid var(--linea);border-radius:999px;background:var(--blanco);color:var(--texto);padding:9px 14px;cursor:pointer}
+    main{padding-top:var(--cabecera)}
+    section[id]{scroll-margin-top:calc(var(--cabecera) + 14px)}
+    .hero{min-height:72vh;position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;background:#544238}
+    .hero-foto{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(30,23,19,.82),rgba(30,23,19,.48) 48%,rgba(30,23,19,.12))}
+    .hero-contenido{padding:clamp(55px,9vw,110px) 0;color:#fff;max-width:var(--ancho)}
+    .hero h1{font:400 clamp(40px,6vw,72px)/1.08 Georgia,serif;letter-spacing:-.035em;max-width:780px;margin:0 0 20px}
+    .hero p{font-size:clamp(17px,2vw,20px);max-width:560px;margin:0 0 30px;color:#f7f0e8}
+    .boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 21px;border-radius:999px;background:var(--salvia);color:var(--texto);font-weight:700;text-decoration:none;box-shadow:0 5px 18px #0002;transition:transform .2s,background .2s}
+    .boton:hover{transform:translateY(-2px);background:#bac6b3}
+    .seccion{padding:clamp(68px,9vw,108px) 0}
+    .sobre{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,8vw,100px);align-items:start}
+    h2{font:400 clamp(34px,4.5vw,52px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:0}
+    .sobre p{font:400 clamp(18px,2.1vw,22px)/1.75 Georgia,serif;margin:0;max-width:700px}
+    .productos{background:var(--blanco)}
+    .encabezado-seccion{text-align:center;margin:0 auto 42px;max-width:760px}
+    .encabezado-seccion h2{margin-inline:auto}
+    .rejilla-productos,.rejilla-testimonios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .tarjeta-producto{min-width:0;background:var(--crema);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px #3b2f2a0d}
+    .tarjeta-producto img{width:100%;aspect-ratio:1/1;object-fit:cover}
+    .producto-cuerpo{padding:20px 22px 24px}
+    .producto-cabecera{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+    .producto-cabecera h3{font:400 23px/1.25 Georgia,serif;margin:0}
+    .precio{font-weight:750;color:var(--cafe);white-space:nowrap}
+    .producto-cuerpo p{font-size:15px;color:#5c4b40;margin:10px 0 0}
+    .testimonios{background:#edf0e9}
+    .tarjeta-testimonio{margin:0;padding:26px;border-radius:18px;background:var(--crema);box-shadow:0 8px 26px #3b2f2a0d;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+    .tarjeta-testimonio blockquote{font:400 19px/1.55 Georgia,serif;margin:0 0 22px}
+    .tarjeta-testimonio figcaption{font-size:14px;font-weight:700;color:var(--cafe)}
+    .contacto{padding-bottom:82px}
+    .contacto-interior{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .contacto h2{margin-bottom:16px}
+    .direccion{font-size:16px;margin:0}
+    .horarios{border-top:1px solid var(--linea);padding-top:18px}
+    .horarios p{margin:0 0 10px}
+    footer{background:var(--texto);color:var(--crema);padding:22px 0}
+    .pie-interior{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .pie-marca{display:flex;align-items:center;gap:10px;font:700 17px Georgia,serif}
+    .pie-marca img{width:34px;height:34px;object-fit:contain}
+    .derechos{font-size:13px;color:#e3d9cf;margin:0;text-align:right}
+    .solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:700px){
+      :root{--cabecera:68px}
+      .contenedor{width:min(var(--ancho),calc(100% - 32px))}
+      .marca{font-size:18px}.marca img{width:40px;height:40px}
+      .menu-boton{display:inline-flex;align-items:center;gap:8px}
+      .nav{display:none;position:absolute;left:16px;right:16px;top:calc(100% + 8px);padding:12px;background:var(--blanco);border:1px solid var(--linea);border-radius:16px;box-shadow:0 14px 32px #3b2f2a20;align-items:stretch;gap:2px}
+      .nav.abierto{display:flex;flex-direction:column}
+      .nav a{padding:10px 12px;border-radius:10px}.nav a:hover,.nav a:focus-visible{background:var(--crema)}
+      .hero{min-height:70vh;min-height:70svh}
+      .hero::after{background:linear-gradient(90deg,rgba(30,23,19,.78),rgba(30,23,19,.3)),linear-gradient(0deg,rgba(30,23,19,.28),transparent 70%)}
+      .sobre{grid-template-columns:1fr;gap:22px}
+      .rejilla-productos,.rejilla-testimonios{grid-template-columns:1fr;gap:18px}
+      .producto-cabecera{flex-wrap:wrap}
+      .contacto-interior{grid-template-columns:1fr;gap:28px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor cabecera-interior">
+      <a class="marca" href="#inicio"><img src="img/logo.png" alt="Logo de AI FACIL Café"><span>AI FACIL Café</span></a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal"><span aria-hidden="true">☰</span><span>Menú</span></button>
+      <nav class="nav" id="menu-principal" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#testimonios">Testimonios</a><a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+      <img class="hero-foto" src="img/portada.jpg" alt="Portada de AI FACIL Café" fetchpriority="high">
+      <div class="contenedor hero-contenido">
+        <h1 id="titulo-principal">Café de especialidad en el corazón de Miraflores</h1>
+        <p>Granos peruanos de origen, tostados con cuidado y servidos sin apuro</p>
+        <a class="boton" href="#productos">Ver nuestra carta</a>
+      </div>
+    </section>
+    <section class="seccion" id="nosotros" aria-labelledby="titulo-nosotros">
+      <div class="contenedor sobre"><h2 id="titulo-nosotros">Nuestra historia</h2><p>Seleccionamos granos de especialidad de pequeños productores peruanos y los preparamos al momento. Creemos que una buena taza se disfruta sin prisa: por eso cuidamos el aroma, el sabor y un espacio tranquilo para conversar, trabajar o simplemente descansar.</p></div>
+    </section>
+    <section class="seccion productos" id="productos" aria-labelledby="titulo-productos">
+      <div class="contenedor">
+        <div class="encabezado-seccion"><h2 id="titulo-productos">Nuestra selección</h2></div>
+        <div class="rejilla-productos">
+          <article class="tarjeta-producto"><img src="img/producto-1.jpg" alt="Espresso Doble, café de grano peruano de altura" loading="lazy" decoding="async" width="600" height="600"><div class="producto-cuerpo"><div class="producto-cabecera"><h3>Espresso Doble</h3><span class="precio">S/ 9</span></div><p>Intenso, dulce y de cuerpo suave, con grano peruano de altura</p></div></article>
+          <article class="tarjeta-producto"><img src="img/producto-2.jpg" alt="Flat White, espresso con leche texturizada" loading="lazy" decoding="async" width="600" height="600"><div class="producto-cuerpo"><div class="producto-cabecera"><h3>Flat White</h3><span class="precio">S/ 13</span></div><p>Espresso con leche texturizada, cremoso y equilibrado</p></div></article>
+          <article class="tarjeta-producto"><img src="img/producto-3.jpg" alt="Cold Brew, infusión en frío de notas cítricas" loading="lazy" decoding="async" width="600" height="600"><div class="producto-cuerpo"><div class="producto-cabecera"><h3>Cold Brew</h3><span class="precio">S/ 15</span></div><p>Infusión en frío de 18 horas, refrescante y de notas cítricas</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="seccion testimonios" id="testimonios" aria-labelledby="titulo-testimonios">
+      <div class="contenedor"><div class="encabezado-seccion"><h2 id="titulo-testimonios">Lo que dicen nuestros clientes</h2></div>
+        <div class="rejilla-testimonios">
+          <figure class="tarjeta-testimonio"><blockquote>El mejor espresso de Miraflores: aroma intenso y atención muy cálida.</blockquote><figcaption>Camila R.</figcaption></figure>
+          <figure class="tarjeta-testimonio"><blockquote>Mi lugar favorito para trabajar por las tardes: tranquilo y con un cold brew espectacular.</blockquote><figcaption>Diego M.</figcaption></figure>
+          <figure class="tarjeta-testimonio"><blockquote>Se nota el cuidado en cada taza. Volveré cada semana.</blockquote><figcaption>Lucía P.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor contacto-interior">
+        <div><h2 id="titulo-contacto">AI FACIL Café</h2><p class="direccion">Av. José Larco 400, Miraflores, Lima, Perú</p></div>
+        <div class="horarios"><p>Lunes a viernes: 7:30 a. m. a 8:00 p. m.</p><p>Sábados y domingos: 8:30 a. m. a 9:00 p. m.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="contenedor pie-interior"><div class="pie-marca"><img src="img/logo.png" alt=""><span>AI FACIL Café</span></div><p class="derechos">© <span id="anio"></span> AI FACIL Café.</p></div></footer>
+  <script>
+    // Menú móvil: abre, cierra al elegir una sección y responde a Escape.
+    const botonMenu=document.querySelector('.menu-boton');
+    const menu=document.querySelector('#menu-principal');
+    function cerrarMenu(){menu.classList.remove('abierto');botonMenu.setAttribute('aria-expanded','false');}
+    botonMenu.addEventListener('click',()=>{const abierto=botonMenu.getAttribute('aria-expanded')==='true';botonMenu.setAttribute('aria-expanded',String(!abierto));menu.classList.toggle('abierto',!abierto);});
+    menu.querySelectorAll('a').forEach(enlace=>enlace.addEventListener('click',cerrarMenu));
+    document.addEventListener('keydown',evento=>{if(evento.key==='Escape')cerrarMenu();});
+    // El año se actualiza automáticamente al abrir la página.
+    document.querySelector('#anio').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
